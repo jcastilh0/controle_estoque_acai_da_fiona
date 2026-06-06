@@ -60,5 +60,4 @@ public class EstoqueService {
 		return produtos.values();
 	}
 
-
 }
