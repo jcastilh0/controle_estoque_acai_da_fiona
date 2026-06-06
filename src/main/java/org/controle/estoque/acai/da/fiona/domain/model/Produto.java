@@ -5,11 +5,13 @@ public class Produto {
 	private int id;
 	private String nome;
 	private int quantidade;
+	private UnidadeMedida unidadeMedida;
 
-	public Produto(int id, String nome, int quantidade) {
+	public Produto(int id, String nome, int quantidade, UnidadeMedida unidadeMedida) {
 		this.id = id;
 		this.nome = nome;
 		this.quantidade = quantidade;
+		this.unidadeMedida = unidadeMedida;
 	}
 
 	public int getId() {
@@ -24,7 +26,12 @@ public class Produto {
 		return quantidade;
 	}
 
+	public UnidadeMedida getUnidadeMedida() {
+		return unidadeMedida;
+	}
+
 	public void setQuantidade(int quantidade) {
 		this.quantidade = quantidade;
 	}
+
 }

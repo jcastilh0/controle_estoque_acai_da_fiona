@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 import org.controle.estoque.acai.da.fiona.application.EstoqueService;
 import org.controle.estoque.acai.da.fiona.domain.model.Produto;
+import org.controle.estoque.acai.da.fiona.domain.model.UnidadeMedida;
 
 public class Main {
 
@@ -41,7 +42,38 @@ public class Main {
 					System.out.print("Quantidade inicial: ");
 					int quantidade = scanner.nextInt();
 
-					estoqueService.cadastrarProduto(id, nome, quantidade);
+					System.out.println("\nUnidades disponíveis:");
+
+					for (UnidadeMedida unidade : UnidadeMedida.values()) {
+						System.out.println("- " + unidade);
+					}
+
+					System.out.print("Informe a unidade de medida: ");
+
+					UnidadeMedida unidadeMedida = null;
+
+					while (unidadeMedida == null) {
+						try {
+
+							System.out.println("\nUnidades disponíveis:");
+
+							for (UnidadeMedida unidade : UnidadeMedida.values()) {
+								System.out.println("- " + unidade);
+							}
+
+							System.out.print("Informe a unidade de medida: ");
+
+							String unidadeInformada = scanner.next().toUpperCase();
+
+							unidadeMedida = UnidadeMedida.valueOf(unidadeInformada);
+
+						} catch (IllegalArgumentException e) {
+							System.out.println("Unidade inválida! Escolha uma das opções exibidas.");
+						}
+
+					}
+
+					estoqueService.cadastrarProduto(id, nome, quantidade, unidadeMedida);
 
 					System.out.println("Produto cadastrado com sucesso!");
 					break;
@@ -79,18 +111,19 @@ public class Main {
 					System.out.println("\n=== DADOS DO PRODUTO ===");
 					System.out.println("ID: " + produtoConsultado.getId());
 					System.out.println("Nome: " + produtoConsultado.getNome());
-					System.out.println("Quantidade: " + produtoConsultado.getQuantidade());
+					System.out.println("Quantidade: " + produtoConsultado.getQuantidade() + " "
+							+ produtoConsultado.getUnidadeMedida());
 					break;
 
 				case 5:
 
-					if (estoqueService.listarEstoque().isEmpty()){
+					if (estoqueService.listarEstoque().isEmpty()) {
 						System.out.println("Nenhum produto cadastrado.");
 					} else {
 						System.out.println("\n=== ESTOQUE ===");
 						for (Produto produtos : estoqueService.listarEstoque()) {
 							System.out.println("ID: " + produtos.getId() + " | Nome: " + produtos.getNome()
-									+ " | Quantidade: " + produtos.getQuantidade());
+									+ " | Quantidade: " + produtos.getQuantidade() + " " + produtos.getUnidadeMedida());
 						}
 					}
 
