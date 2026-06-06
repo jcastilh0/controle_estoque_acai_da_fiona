@@ -3,7 +3,9 @@ package org.controle.estoque.acai.da.fiona.service;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 
+import org.controle.estoque.acai.da.fiona.application.EstoqueService;
 import org.controle.estoque.acai.da.fiona.domain.model.Produto;
+import org.controle.estoque.acai.da.fiona.domain.model.UnidadeMedida;
 import org.controle.estoque.acai.da.fiona.exception.EstoqueInsuficienteException;
 import org.controle.estoque.acai.da.fiona.exception.ProdutoJaExistenteException;
 import org.controle.estoque.acai.da.fiona.exception.ProdutoNaoEncontradoException;
@@ -17,7 +19,7 @@ public class EstoqueServiceTest {
 	@BeforeEach
 	void setUp() {
 		estoqueService = new EstoqueService();
-		estoqueService.cadastrarProduto(1, "Açaí Premium", 10);
+		estoqueService.cadastrarProduto(1, "Açaí Premium", 10, UnidadeMedida.KG);
 	}
 
 	@Test
@@ -46,9 +48,20 @@ public class EstoqueServiceTest {
 	}
 
 	@Test
+	void deveCadastrarProdutoComUnidadeMedida() {
+
+		estoqueService.cadastrarProduto(1, "Açaí", 50, UnidadeMedida.KG);
+
+		Produto produto = estoqueService.consultarEstoque(1);
+
+		assertEquals(UnidadeMedida.KG, produto.getUnidadeMedida());
+	}
+
+	@Test
 	void naoDeveCadastrarProdutoComIdJaExistente() {
 
-		assertThrows(ProdutoJaExistenteException.class, () -> estoqueService.cadastrarProduto(1, "Açaí Premium", 20));
+		assertThrows(ProdutoJaExistenteException.class,
+					 () -> estoqueService.cadastrarProduto(1, "Açaí Tradicional", 10, UnidadeMedida.KG));
 	}
 
 	@Test
