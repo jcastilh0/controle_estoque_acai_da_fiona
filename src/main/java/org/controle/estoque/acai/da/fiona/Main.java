@@ -1,6 +1,5 @@
 package org.controle.estoque.acai.da.fiona;
 
-import java.util.Map;
 import java.util.Scanner;
 
 import org.controle.estoque.acai.da.fiona.application.EstoqueService;
@@ -84,7 +83,7 @@ public class Main {
 
 				case 5:
 
-					if (estoqueService.listarEstoque().isEmpty()){
+					if (estoqueService.listarEstoque().isEmpty()) {
 						System.out.println("Nenhum produto cadastrado.");
 					} else {
 						System.out.println("\n=== ESTOQUE ===");
