@@ -1,6 +1,5 @@
 package org.controle.estoque.acai.da.fiona;
 
-import java.util.Map;
 import java.util.Scanner;
 
 import org.controle.estoque.acai.da.fiona.application.EstoqueService;
